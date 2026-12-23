@@ -1,0 +1,96 @@
+.tryon-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    color: #ffffff;
+}
+
+.tryon-container h1 {
+    color: #d6ad55;
+    text-align: center;
+}
+
+.tryon-container > p {
+    text-align: center;
+    color: #c7b9d9;
+}
+
+.upload-section {
+    background: #17121f;
+    border: 1px solid #7041a8;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.upload-section h2 {
+    color: #d6ad55;
+    margin-top: 0;
+}
+
+.upload-section input,
+.upload-section select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background: #241a32;
+    color: white;
+    border: 1px solid #8b5ac2;
+}
+
+.upload-section img {
+    display: none;
+    width: 100%;
+    max-width: 280px;
+    max-height: 350px;
+    object-fit: contain;
+    margin: 15px auto 0;
+    border-radius: 12px;
+}
+
+#tryonButton {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6c35a5, #d6ad55);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#tryonButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#tryonMessage {
+    text-align: center;
+    margin: 20px 0;
+    color: #d6ad55;
+}
+
+#resultSection {
+    display: none;
+    margin-top: 30px;
+    padding: 20px;
+    background: #17121f;
+    border: 1px solid #d6ad55;
+    border-radius: 15px;
+}
+
+#resultSection h2 {
+    color: #d6ad55;
+    text-align: center;
+}
+
+#tryonResult img {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 15px auto;
+    border-radius: 12px;
+}
