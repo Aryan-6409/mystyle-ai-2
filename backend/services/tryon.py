@@ -3,9 +3,6 @@ from backend.config import HF_TOKEN, HF_SPACE
 
 
 def generate_tryon(person_image, garment_image, description="upper body"):
-    if not HF_SPACE:
-        raise ValueError("Hugging Face Space is not configured.")
-
     client_options = {}
 
     if HF_TOKEN:
@@ -27,5 +24,8 @@ def generate_tryon(person_image, garment_image, description="upper body"):
         seed=42,
         api_name="/tryon"
     )
+
+    if isinstance(result, (tuple, list)):
+        return result[0]
 
     return result
