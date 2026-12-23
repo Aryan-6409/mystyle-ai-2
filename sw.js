@@ -1,4 +1,5 @@
-const CACHE_NAME = "mystyle-ai-v1";
+
+const CACHE_NAME = "mystyle-ai-v2";
 
 const FILES_TO_CACHE = [
   "./",
@@ -7,12 +8,16 @@ const FILES_TO_CACHE = [
   "./outfit.html",
   "./model.html",
   "./saved.html",
+  "./body-profile.html",
+  "./ai-tryon.html",
 
   "./css/style.css",
   "./css/wardrobe.css",
   "./css/outfit.css",
   "./css/model.css",
   "./css/saved.css",
+  "./css/body-profile.css",
+  "./css/ai-tryon.css",
 
   "./js/storage.js",
   "./js/wardrobe.js",
@@ -20,7 +25,11 @@ const FILES_TO_CACHE = [
   "./js/outfit.js",
   "./js/model-storage.js",
   "./js/model.js",
-  "./js/saved.js"
+  "./js/saved.js",
+  "./js/profile-storage.js",
+  "./js/body-profile.js",
+  "./js/api.js",
+  "./js/ai-tryon.js"
 ];
 
 self.addEventListener("install", event => {
