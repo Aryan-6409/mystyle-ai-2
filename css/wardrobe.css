@@ -1,0 +1,207 @@
+
+.wardrobe-page {
+    width: min(1100px, 90%);
+    margin: auto;
+    padding: 65px 0;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-heading .eyebrow {
+    color: #b58aff;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.page-heading h1 {
+    font-size: clamp(38px, 7vw, 60px);
+    margin: 15px 0;
+}
+
+.page-heading h1 span {
+    color: #b58aff;
+}
+
+.page-heading p,
+.upload-panel > p,
+.collection-heading p {
+    color: #aaa2b8;
+}
+
+.upload-panel {
+    background: #171321;
+    border: 1px solid #332641;
+    border-radius: 18px;
+    padding: 28px;
+    max-width: 650px;
+    margin: 0 auto 60px;
+}
+
+.upload-panel h2,
+.collection-heading h2 {
+    margin-bottom: 8px;
+}
+
+.upload-panel form {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.upload-panel label {
+    color: #e5d9f5;
+    font-size: 14px;
+}
+
+.upload-panel input,
+.upload-panel select,
+#searchClothes {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid #443451;
+    background: #0e0b14;
+    color: white;
+    font: inherit;
+}
+
+.upload-panel input[type="file"] {
+    font-size: 13px;
+}
+
+.upload-panel button {
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.upload-message {
+    margin-top: 15px;
+    color: #c5a5ff;
+}
+
+.collection-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+#searchClothes {
+    max-width: 260px;
+}
+
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.filter-btn {
+    background: #1c1725;
+    color: #d7cce5;
+    border: 1px solid #40334d;
+    border-radius: 30px;
+    padding: 9px 16px;
+    cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #8d55d9;
+    border-color: #8d55d9;
+    color: white;
+}
+
+.wardrobe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.empty-wardrobe {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 55px 15px;
+    background: #171321;
+    border: 1px dashed #51405f;
+    border-radius: 16px;
+}
+
+.empty-wardrobe span {
+    font-size: 35px;
+    color: #b58aff;
+}
+
+.empty-wardrobe p {
+    color: #aaa2b8;
+    margin-top: 8px;
+}
+
+.clothing-card {
+    background: #171321;
+    border: 1px solid #332641;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.clothing-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.clothing-card h3 {
+    padding: 13px 14px 4px;
+}
+
+.clothing-card p {
+    padding: 0 14px 12px;
+    color: #b58aff;
+    font-size: 13px;
+}
+
+.clothing-card button {
+    margin: 0 14px 15px;
+    padding: 8px 13px;
+    background: #38233f;
+    color: #ffb5c5;
+    border: 1px solid #62405d;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .wardrobe-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .clothing-card img {
+        height: 170px;
+    }
+
+    .collection-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #searchClothes {
+        max-width: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .wardrobe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .upload-panel {
+        padding: 20px;
+    }
+}
