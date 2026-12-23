@@ -14,13 +14,11 @@ const MAX_SIZE = 10 * 1024 * 1024;
 
 function previewImage(input, preview) {
     const file = input.files[0];
-
     if (!file) return;
 
     if (file.size > MAX_SIZE) {
         alert("Image must be smaller than 10 MB.");
         input.value = "";
-        preview.removeAttribute("src");
         preview.style.display = "none";
         return;
     }
@@ -28,7 +26,6 @@ function previewImage(input, preview) {
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
         alert("Please select a JPG, PNG or WEBP image.");
         input.value = "";
-        preview.removeAttribute("src");
         preview.style.display = "none";
         return;
     }
@@ -57,7 +54,6 @@ form.addEventListener("submit", async (event) => {
     }
 
     const formData = new FormData();
-
     formData.append("person_image", person);
     formData.append("garment_image", garment);
     formData.append(
@@ -67,7 +63,7 @@ form.addEventListener("submit", async (event) => {
 
     button.disabled = true;
     button.textContent = "Generating...";
-    message.textContent = "Connecting to AI. Please wait...";
+    message.textContent = "Please wait while AI processes your photos.";
     resultSection.style.display = "none";
     resultContainer.replaceChildren();
 
@@ -77,14 +73,32 @@ form.addEventListener("submit", async (event) => {
             body: formData
         });
 
-        const data = await response.json();
-
         if (!response.ok) {
-            throw new Error(data.detail || "AI try-on failed.");
+            let errorMessage = "AI try-on failed.";
+
+            try {
+                const errorData = await response.json();
+                errorMessage = errorData.detail || errorMessage;
+            } catch (_) {}
+
+            throw new Error(errorMessage);
         }
 
-        message.textContent =
-            "The request completed. Result display will be added after backend image handling is configured.";
+        const imageBlob = await response.blob();
+
+        if (!imageBlob.type.startsWith("image/")) {
+            throw new Error("The server did not return an image.");
+        }
+
+        const imageUrl = URL.createObjectURL(imageBlob);
+        const resultImage = document.createElement("img");
+
+        resultImage.src = imageUrl;
+        resultImage.alt = "MyStyle AI generated outfit preview";
+
+        resultContainer.appendChild(resultImage);
+        resultSection.style.display = "block";
+        message.textContent = "Your AI outfit preview is ready!";
 
     } catch (error) {
         message.textContent = error.message;
