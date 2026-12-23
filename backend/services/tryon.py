@@ -1,3 +1,4 @@
+
 from gradio_client import Client, handle_file
 from backend.config import HF_TOKEN, HF_SPACE
 
@@ -6,7 +7,7 @@ def generate_tryon(person_image, garment_image, description="upper body"):
     client_options = {}
 
     if HF_TOKEN:
-        client_options["hf_token"] = HF_TOKEN
+        client_options["token"] = HF_TOKEN
 
     client = Client(HF_SPACE, **client_options)
 
