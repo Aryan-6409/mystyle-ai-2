@@ -3,6 +3,7 @@ import tempfile
 
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 from backend.services.image_service import validate_image
 from backend.services.tryon import generate_tryon
@@ -58,16 +59,29 @@ async def tryon(
             with open(garment_path, "wb") as file:
                 file.write(garment_data)
 
-            result = generate_tryon(
+            result_path = generate_tryon(
                 person_path,
                 garment_path,
                 description
             )
 
-        return {
-            "status": "completed",
-            "result": str(result)
-        }
+            if not isinstance(result_path, str):
+                raise ValueError("AI returned an invalid image result.")
+
+            if not os.path.isfile(result_path):
+                raise ValueError("Generated image could not be found.")
+
+            output_path = os.path.join(temp_dir, "result.png")
+            from PIL import Image
+
+            with Image.open(result_path) as image:
+                image.convert("RGB").save(output_path, format="PNG")
+
+            return FileResponse(
+                output_path,
+                media_type="image/png",
+                filename="mystyle-ai-result.png"
+            )
 
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
