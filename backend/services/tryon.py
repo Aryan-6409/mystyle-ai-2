@@ -1,4 +1,5 @@
 
+import os
 from gradio_client import Client, handle_file
 from backend.config import HF_TOKEN, HF_SPACE
 
@@ -27,6 +28,35 @@ def generate_tryon(person_image, garment_image, description="upper body"):
     )
 
     if isinstance(result, (tuple, list)):
-        return result[0]
+        result = result[0]
+
+    if isinstance(result, dict):
+        result = result.get("path") or result.get("url")
+
+    if not result:
+        raise ValueError("Hugging Face returned no generated image.")
+
+    if not isinstance(result, str):
+        raise ValueError("Unexpected image result from Hugging Face.")
+
+    if result.startswith("http://") or result.startswith("https://"):
+        import requests
+        response = requests.get(result, timeout=120)
+        response.raise_for_status()
+
+        output_path = os.path.join(
+            os.path.dirname(person_image),
+            "result.png"
+        )
+
+        with open(output_path, "wb") as file:
+            file.write(response.content)
+
+        return output_path
+
+    if not os.path.isfile(result):
+        raise ValueError(
+            f"Generated image path does not exist: {result}"
+        )
 
     return result
