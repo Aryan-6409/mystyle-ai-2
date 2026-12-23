@@ -1,0 +1,184 @@
+
+/* =================================
+   MYSTYLE AI - BODY PROFILE
+   Luxury Purple and Gold Theme
+================================= */
+
+.body-profile-page {
+    background: #160D22;
+    color: #F8F3FF;
+    min-height: 100vh;
+}
+
+.profile-container {
+    width: 92%;
+    max-width: 850px;
+    margin: 40px auto;
+    padding-bottom: 50px;
+}
+
+.profile-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.profile-heading .eyebrow {
+    color: #D6A83E;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-heading h1 {
+    color: #E5BD62;
+    font-size: clamp(30px, 6vw, 46px);
+    margin: 12px 0;
+}
+
+.profile-heading p {
+    color: #C9BAD8;
+    line-height: 1.7;
+}
+
+.profile-section {
+    background: linear-gradient(145deg, #251634, #1B1128);
+    border: 1px solid rgba(214, 168, 62, 0.35);
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.profile-section h2 {
+    color: #E5BD62;
+    font-size: 21px;
+    margin: 0 0 18px;
+}
+
+.profile-section p {
+    color: #C9BAD8;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.profile-section label {
+    display: block;
+    color: #F0D99D;
+    margin: 19px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-section input,
+.profile-section select {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: #160D22;
+    color: #FFFFFF;
+    border: 1px solid #62447E;
+    border-radius: 10px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.profile-section input:focus,
+.profile-section select:focus {
+    outline: 2px solid #D6A83E;
+    border-color: #D6A83E;
+}
+
+.profile-section input[type="file"] {
+    padding: 12px;
+    cursor: pointer;
+}
+
+.photo-preview {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    max-height: 380px;
+    object-fit: contain;
+    margin-top: 15px;
+    border: 2px solid #D6A83E;
+    border-radius: 14px;
+    background: #100A18;
+}
+
+.privacy-note {
+    border-left: 3px solid #D6A83E;
+    padding: 12px;
+    background: rgba(214, 168, 62, 0.08);
+    border-radius: 6px;
+}
+
+.save-section {
+    text-align: center;
+}
+
+#profileMessage {
+    color: #E5BD62;
+    margin-bottom: 20px;
+}
+
+#saveProfileButton,
+#deleteProfileButton {
+    width: 100%;
+    max-width: 400px;
+    min-height: 50px;
+    display: block;
+    margin: 12px auto;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#saveProfileButton {
+    background: linear-gradient(110deg, #D6A83E, #F3D78B);
+    color: #160D22;
+    border: none;
+}
+
+#saveProfileButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(214, 168, 62, 0.25);
+}
+
+#deleteProfileButton {
+    background: transparent;
+    border: 1px solid #B65A75;
+    color: #F2A4B8;
+}
+
+#deleteProfileButton:hover {
+    background: rgba(182, 90, 117, 0.12);
+}
+
+#saveProfileButton:disabled,
+#deleteProfileButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .profile-container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .profile-section {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .profile-section h2 {
+        font-size: 19px;
+    }
+
+    .profile-heading h1 {
+        font-size: 32px;
+    }
+}
