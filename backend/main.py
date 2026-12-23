@@ -86,8 +86,11 @@ async def tryon(
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
 
-    except Exception:
+    except Exception as error:
+        import logging
+        logging.exception("AI TRY-ON ERROR")
+
         raise HTTPException(
             status_code=502,
-            detail="AI try-on service failed. Please try again later."
+            detail="AI try-on service failed. Please check Render logs."
         )
