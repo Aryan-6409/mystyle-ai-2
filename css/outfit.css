@@ -1,0 +1,201 @@
+
+.outfit-page {
+    width: min(1100px, 90%);
+    margin: auto;
+    padding: 65px 0;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.page-heading .eyebrow {
+    color: #b58aff;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.page-heading h1 {
+    font-size: clamp(38px, 7vw, 60px);
+    margin: 15px 0;
+}
+
+.page-heading h1 span {
+    color: #b58aff;
+}
+
+.page-heading p,
+.muted {
+    color: #aaa2b8;
+}
+
+.outfit-builder {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.outfit-preview,
+.outfit-controls {
+    background: #171321;
+    border: 1px solid #332641;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.outfit-preview h2,
+.outfit-controls h2 {
+    margin-bottom: 8px;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.preview-empty {
+    grid-column: 1 / -1;
+    min-height: 300px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #aaa2b8;
+    border: 1px dashed #51405f;
+    border-radius: 13px;
+}
+
+.preview-item {
+    background: #211a2c;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.preview-item img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.preview-item h3 {
+    padding: 10px;
+    font-size: 14px;
+}
+
+.preview-item p {
+    padding: 0 10px 10px;
+    color: #b58aff;
+    font-size: 12px;
+}
+
+.outfit-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.outfit-controls label {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #e5d9f5;
+}
+
+.outfit-controls input,
+.outfit-controls select {
+    width: 100%;
+    padding: 13px;
+    background: #0e0b14;
+    border: 1px solid #443451;
+    border-radius: 9px;
+    color: white;
+    font: inherit;
+}
+
+.outfit-controls button {
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+#outfitMessage {
+    color: #c5a5ff;
+    font-size: 14px;
+}
+
+.saved-outfits-section {
+    margin-top: 65px;
+}
+
+.saved-outfits-section h2 {
+    margin-bottom: 8px;
+}
+
+.saved-outfits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.saved-outfit-card {
+    background: #171321;
+    border: 1px solid #332641;
+    border-radius: 14px;
+    padding: 15px;
+}
+
+.saved-outfit-card h3 {
+    margin-bottom: 12px;
+}
+
+.saved-outfit-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.saved-outfit-images img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.saved-outfit-card button {
+    margin-top: 13px;
+    padding: 8px 13px;
+    background: #38233f;
+    color: #ffb5c5;
+    border: 1px solid #62405d;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+    .outfit-builder {
+        grid-template-columns: 1fr;
+    }
+
+    .saved-outfits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .saved-outfits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .outfit-preview,
+    .outfit-controls {
+        padding: 18px;
+    }
+
+    .preview-item img {
+        height: 150px;
+    }
+}
