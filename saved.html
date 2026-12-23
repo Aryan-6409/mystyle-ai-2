@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Looks | MyStyle AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/saved.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">MyStyle AI</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="wardrobe.html">My Wardrobe</a>
+                <a href="outfit.html">Outfit Studio</a>
+                <a href="model.html">AI Model</a>
+                <a href="saved.html" class="active">Saved Looks</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="saved-page">
+        <section class="saved-heading">
+            <h1>My Saved Looks</h1>
+            <p>Your favourite outfits, all in one place.</p>
+        </section>
+
+        <section class="saved-content">
+            <div class="saved-toolbar">
+                <h2>Your Collection</h2>
+                <span id="savedCount">0 Saved Looks</span>
+            </div>
+
+            <div id="savedMessage" class="saved-message">
+                Loading your saved looks...
+            </div>
+
+            <div id="savedGrid" class="saved-grid"></div>
+
+            <a href="outfit.html" class="create-look-button">
+                + Create a New Outfit
+            </a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 MyStyle AI. Your Style, Your Identity.</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/outfit-storage.js"></script>
+    <script src="js/saved.js"></script>
+
+</body>
+</html>
