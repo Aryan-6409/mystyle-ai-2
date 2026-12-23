@@ -6,6 +6,13 @@
     <meta name="theme-color" content="#10091c">
     <title>MyStyle AI | Your Personal Fashion Stylist</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#160D22">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" 
+    content="black-translucent">
+
 </head>
 <body>
 
@@ -126,6 +133,15 @@
         <p>Designed for your style. Powered by imagination.</p>
         <small>© 2026 MyStyle AI. All rights reserved.</small>
     </footer>
-
+    
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("MyStyle AI is ready!"))
+      .catch(error => console.error("Service Worker error:", error));
+  });
+}
+</script>
 </body>
 </html>
