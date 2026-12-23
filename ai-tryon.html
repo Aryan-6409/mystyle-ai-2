@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Try-On | MyStyle AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ai-tryon.css">
+</head>
+<body>
+
+    <header>
+        <h1>MyStyle AI</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="wardrobe.html">Wardrobe</a>
+            <a href="outfit.html">Outfit Studio</a>
+            <a href="body-profile.html">Body Profile</a>
+            <a href="ai-tryon.html">AI Try-On</a>
+            <a href="saved.html">Saved Looks</a>
+        </nav>
+    </header>
+
+    <main class="tryon-container">
+        <h1>AI Virtual Try-On</h1>
+        <p>Upload your photo and choose an outfit to preview your new look.</p>
+
+        <form id="tryonForm">
+
+            <div class="upload-section">
+                <h2>Your Photo</h2>
+                <input
+                    type="file"
+                    id="personImage"
+                    accept="image/jpeg,image/png,image/webp"
+                    required
+                >
+                <img id="personPreview" alt="Your photo preview">
+            </div>
+
+            <div class="upload-section">
+                <h2>Clothing Image</h2>
+                <input
+                    type="file"
+                    id="garmentImage"
+                    accept="image/jpeg,image/png,image/webp"
+                    required
+                >
+                <img id="garmentPreview" alt="Clothing preview">
+            </div>
+
+            <div class="upload-section">
+                <h2>Clothing Type</h2>
+                <select id="garmentDescription">
+                    <option value="upper body">Upper body</option>
+                    <option value="lower body">Lower body</option>
+                    <option value="dresses">Dress</option>
+                </select>
+            </div>
+
+            <button type="submit" id="tryonButton">
+                Generate AI Try-On
+            </button>
+
+        </form>
+
+        <p id="tryonMessage" role="status"></p>
+
+        <section id="resultSection">
+            <h2>Your AI Result</h2>
+            <div id="tryonResult"></div>
+        </section>
+    </main>
+
+    <script src="js/ai-tryon.js"></script>
+
+</body>
+</html>
