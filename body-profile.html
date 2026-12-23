@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#160D22">
+
+    <title>My Body Profile | MyStyle AI</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/body-profile.css">
+</head>
+
+<body class="body-profile-page">
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">MyStyle AI</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="wardrobe.html">Wardrobe</a>
+            <a href="outfit.html">Outfit Studio</a>
+            <a href="model.html">AI Model</a>
+            <a href="saved.html">Saved Looks</a>
+            <a href="body-profile.html">Body Profile</a>
+        </div>
+    </nav>
+</header>
+
+<main class="profile-container">
+
+    <section class="profile-heading">
+        <p class="eyebrow">YOUR PERSONAL FASHION IDENTITY</p>
+        <h1>My Body Profile</h1>
+        <p>
+            Help MyStyle AI understand your measurements,
+            appearance and fashion preferences.
+        </p>
+    </section>
+
+    <form id="bodyProfileForm">
+
+        <!-- PERSONAL DETAILS -->
+        <section class="profile-section">
+            <h2>01. Personal Details</h2>
+
+            <label for="profileName">Name</label>
+            <input type="text" id="profileName"
+                   placeholder="Enter your name">
+
+            <label for="gender">Gender presentation</label>
+            <select id="gender" required>
+                <option value="">Choose an option</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other / Prefer not to say</option>
+            </select>
+
+            <label for="age">Age</label>
+            <input type="number" id="age"
+                   min="13" max="100"
+                   placeholder="Enter your age">
+        </section>
+
+        <!-- BODY PHOTOS -->
+        <section class="profile-section">
+            <h2>02. Body Photos</h2>
+
+            <p>
+                Upload a clear, full-body front photo.
+                A side photo is optional.
+            </p>
+
+            <label for="frontPhoto">Full-body front photo</label>
+            <input type="file" id="frontPhoto"
+                   accept="image/*">
+
+            <img id="frontPreview"
+                 class="photo-preview"
+                 alt="Front photo preview"
+                 hidden>
+
+            <label for="sidePhoto">Side photo (optional)</label>
+            <input type="file" id="sidePhoto"
+                   accept="image/*">
+
+            <img id="sidePreview"
+                 class="photo-preview"
+                 alt="Side photo preview"
+                 hidden>
+
+            <p class="privacy-note">
+                Your photos are personal information.
+                This first version stores them in this browser.
+                They are not uploaded to an AI service.
+            </p>
+        </section>
+
+        <!-- BODY MEASUREMENTS -->
+        <section class="profile-section">
+            <h2>03. Body Measurements</h2>
+
+            <p>Enter measurements in centimetres (cm).</p>
+
+            <label for="height">Height (cm)</label>
+            <input type="number" id="height"
+                   min="50" max="250" step="0.1"
+                   placeholder="Example: 175">
+
+            <label for="weight">Weight (kg)</label>
+            <input type="number" id="weight"
+                   min="10" max="300" step="0.1"
+                   placeholder="Example: 70">
+
+            <label for="shoulders">Shoulder width (cm)</label>
+            <input type="number" id="shoulders"
+                   min="10" max="100" step="0.1">
+
+            <label for="chest">Chest / Bust (cm)</label>
+            <input type="number" id="chest"
+                   min="10" max="200" step="0.1">
+
+            <label for="waist">Waist (cm)</label>
+            <input type="number" id="waist"
+                   min="10" max="200" step="0.1">
+
+            <label for="hips">Hip (cm)</label>
+            <input type="number" id="hips"
+                   min="10" max="200" step="0.1">
+
+            <label for="inseam">Inside leg / Inseam (cm)</label>
+            <input type="number" id="inseam"
+                   min="10" max="150" step="0.1">
+
+            <label for="neck">Neck circumference (cm)</label>
+            <input type="number" id="neck"
+                   min="10" max="100" step="0.1">
+        </section>
+
+        <!-- APPEARANCE -->
+        <section class="profile-section">
+            <h2>04. Appearance</h2>
+
+            <label for="skinTone">Skin tone</label>
+            <select id="skinTone">
+                <option value="">Select skin tone</option>
+                <option value="very-light">Very light</option>
+                <option value="light">Light</option>
+                <option value="medium">Medium</option>
+                <option value="tan">Tan</option>
+                <option value="deep">Deep</option>
+                <option value="very-deep">Very deep</option>
+                <option value="custom">Other / Not sure</option>
+            </select>
+
+            <label for="undertone">Skin undertone</label>
+            <select id="undertone">
+                <option value="">Select undertone</option>
+                <option value="warm">Warm</option>
+                <option value="cool">Cool</option>
+                <option value="neutral">Neutral</option>
+                <option value="olive">Olive</option>
+                <option value="unsure">Not sure</option>
+            </select>
+
+            <label for="hairColor">Hair colour</label>
+            <select id="hairColor">
+                <option value="">Select hair colour</option>
+                <option value="black">Black</option>
+                <option value="dark-brown">Dark brown</option>
+                <option value="brown">Brown</option>
+                <option value="blonde">Blonde</option>
+                <option value="red">Red</option>
+                <option value="grey">Grey / White</option>
+                <option value="other">Other</option>
+            </select>
+        </section>
+
+        <!-- BODY SHAPE AND FIT -->
+        <section class="profile-section">
+            <h2>05. Body Shape & Fit</h2>
+
+            <label for="bodyShape">Body shape (optional)</label>
+            <select id="bodyShape">
+                <option value="">Choose if known</option>
+                <option value="rectangle">Rectangle</option>
+                <option value="triangle">Triangle</option>
+                <option value="inverted-triangle">Inverted triangle</option>
+                <option value="hourglass">Hourglass</option>
+                <option value="oval">Oval</option>
+                <option value="not-sure">Not sure</option>
+            </select>
+
+            <label for="fitPreference">Preferred clothing fit</label>
+            <select id="fitPreference">
+                <option value="regular">Regular fit</option>
+                <option value="slim">Slim fit</option>
+                <option value="relaxed">Relaxed fit</option>
+                <option value="oversized">Oversized fit</option>
+            </select>
+
+            <label for="stylePreference">Favourite fashion style</label>
+            <select id="stylePreference">
+                <option value="casual">Casual</option>
+                <option value="formal">Formal</option>
+                <option value="streetwear">Streetwear</option>
+                <option value="sporty">Sporty</option>
+                <option value="traditional">Traditional</option>
+                <option value="minimal">Minimal</option>
+                <option value="mixed">Mixed styles</option>
+            </select>
+        </section>
+
+        <!-- SAVE PROFILE -->
+        <section class="profile-section save-section">
+            <h2>06. Save Your Profile</h2>
+
+            <p id="profileMessage" role="status" aria-live="polite">
+                Your profile has not been saved yet.
+            </p>
+
+            <button type="submit" id="saveProfileButton">
+                Save My Body Profile
+            </button>
+
+            <button type="button" id="deleteProfileButton">
+                Delete My Body Profile
+            </button>
+        </section>
+
+    </form>
+
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 MyStyle AI. Your Style, Your Identity.</p>
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/profile-storage.js"></script>
+<script src="js/body-profile.js"></script>
+
+</body>
+</html>
