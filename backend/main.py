@@ -1,9 +1,12 @@
+
 import os
 import tempfile
+from io import BytesIO
 
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
+from PIL import Image
 
 from backend.services.image_service import validate_image
 from backend.services.tryon import generate_tryon
@@ -25,10 +28,7 @@ app.add_middleware(
 
 @app.get("/")
 def home():
-    return {
-        "app": "MyStyle AI Backend",
-        "status": "running"
-    }
+    return {"app": "MyStyle AI Backend", "status": "running"}
 
 
 @app.get("/health")
@@ -69,27 +69,29 @@ async def tryon(
                 raise ValueError("AI returned an invalid image result.")
 
             if not os.path.isfile(result_path):
-                raise ValueError("Generated image could not be found.")
-
-            output_path = os.path.join(temp_dir, "result.png")
-            from PIL import Image
+                raise ValueError(
+                    f"Generated image does not exist: {result_path}"
+                )
 
             with Image.open(result_path) as image:
-                image.convert("RGB").save(output_path, format="PNG")
+                output = BytesIO()
+                image.convert("RGB").save(output, format="PNG")
+                image_bytes = output.getvalue()
 
-            return FileResponse(
-                output_path,
-                media_type="image/png",
-                filename="mystyle-ai-result.png"
-            )
+        return Response(
+            content=image_bytes,
+            media_type="image/png",
+            headers={
+                "Content-Disposition": "inline; filename=mystyle-result.png"
+            }
+        )
 
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
 
-    except Exception as error:
+    except Exception:
         import logging
         logging.exception("AI TRY-ON ERROR")
-
         raise HTTPException(
             status_code=502,
             detail="AI try-on service failed. Please check Render logs."
