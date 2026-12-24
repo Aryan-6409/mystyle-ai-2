@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "mystyle-ai-v2";
+const CACHE_NAME = "mystyle-ai-v3";
 
 const FILES_TO_CACHE = [
   "./",
