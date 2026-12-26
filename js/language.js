@@ -3,27 +3,32 @@ const translations = {
   en: {
     language: "Language", home: "Home", wardrobe: "My Wardrobe",
     outfits: "Outfit Studio", saved: "Saved Looks",
-    profile: "Body Profile", tryon: "AI Try-On"
+    profile: "Body Profile", tryon: "AI Try-On",
+    model: "AI Model"
   },
   hi: {
     language: "भाषा", home: "होम", wardrobe: "मेरी अलमारी",
-    outfits: "आउटफिट स्टूडियो", saved: "सेव किए गए लुक",
-    profile: "बॉडी प्रोफाइल", tryon: "AI ट्राई-ऑन"
+    outfits: "आउटफिट स्टूडियो", saved: "सेव किए गए 
+    profile: "बॉडी प्रोफाइल", tryon: "AI ट्राई-ऑन",
+    model: "AI मॉडल"
   },
   hinglish: {
     language: "Language", home: "Home", wardrobe: "Meri Wardrobe",
     outfits: "Outfit Studio", saved: "Saved Looks",
-    profile: "Body Profile", tryon: "AI Try-On"
+    profile: "Body Profile", tryon: "AI Try-On",
+    model: "AI Model"
   },
   fr: {
     language: "Langue", home: "Accueil", wardrobe: "Ma garde-robe",
     outfits: "Studio de tenues", saved: "Looks enregistrés",
-    profile: "Profil corporel", tryon: "Essayage IA"
+    profile: "Profil corporel", tryon: "Essayage IA",
+    model: "Modèle IA"
   },
   te: {
     language: "భాష", home: "హోమ్", wardrobe: "నా వార్డ్‌రోబ్",
     outfits: "అవుట్‌ఫిట్ స్టూడియో", saved: "సేవ్ చేసిన లుక్స్",
-    profile: "బాడీ ప్రొఫైల్", tryon: "AI ట్రై-ఆన్"
+    profile: "బాడీ ప్రొఫైల్", tryon: "AI ట్రై-ఆన్",
+    model: "AI మోడల్"
   }
 };
 
